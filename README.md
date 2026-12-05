@@ -19,6 +19,11 @@ cat messy.csv | csvfix -
 
 Without installing, `python3 csvfix.py messy.csv` works too.
 
+Check the installed version with `csvfix --version`.
+
+Rows with a different number of fields from the header are passed through unchanged.
+csvfix does not pad or trim them, so it never invents data.
+
 Run tests with `python3 -m unittest -q test_csvfix`.
 
 Needs only Python 3 (standard library). MIT licensed.
