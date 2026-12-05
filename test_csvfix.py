@@ -57,5 +57,17 @@ class CleanTextTests(unittest.TestCase):
         self.assertEqual(out, "\na,b\n1,2\n")
 
 
+class CliTests(unittest.TestCase):
+    def test_missing_file_gives_clean_error(self):
+        import io, contextlib
+        from csvfix import main
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code = main(["/no/such/file.csv"])
+        self.assertEqual(code, 1)
+        self.assertIn("cannot read /no/such/file.csv", err.getvalue())
+        self.assertNotIn("Traceback", err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

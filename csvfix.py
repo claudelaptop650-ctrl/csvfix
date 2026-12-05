@@ -72,8 +72,12 @@ def main(argv=None):
     if args.input == "-":
         text = sys.stdin.read()
     else:
-        with open(args.input, newline="", encoding="utf-8-sig") as fh:
-            text = fh.read()
+        try:
+            with open(args.input, newline="", encoding="utf-8-sig") as fh:
+                text = fh.read()
+        except OSError as exc:
+            sys.stderr.write(f"csvfix: cannot read {args.input}: {exc.strerror}\n")
+            return 1
 
     result = clean_text(
         text,
