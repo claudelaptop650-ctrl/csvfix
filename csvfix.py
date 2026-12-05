@@ -8,7 +8,7 @@ Steps (all on by default, each can be turned off):
   - drop exact duplicate rows (after trimming)
 
 Usage:
-  csvfix.py input.csv [-o output.csv] [--keep-duplicates] [--keep-empty] [--keep-headers]
+  csvfix input.csv [-o output.csv] [--keep-duplicates] [--keep-empty] [--keep-headers]
 """
 import argparse
 import csv
@@ -83,5 +83,9 @@ def main(argv=None):
     return 0
 
 
-if __name__ == "__main__":
+def cli():
     sys.exit(main())
+
+
+if __name__ == "__main__":
+    cli()
