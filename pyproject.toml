@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Clean messy CSV files: trim cells, snake_case headers, drop empty rows and duplicates."
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 dependencies = []
 
 [project.scripts]

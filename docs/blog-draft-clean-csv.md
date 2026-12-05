@@ -51,7 +51,7 @@ cat export.csv | csvfix - > clean.csv
 - Duplicate detection is exact after trimming. Two rows that differ only in case are kept.
 - It assumes the first row is a header.
 
-These limits are deliberate for v0.1. Tell me the cases you hit and I will look at them.
+These limits are deliberate for v0.1. If you hit a case it does not handle, open an issue with a small sample file.
 
 ## Try it
 
