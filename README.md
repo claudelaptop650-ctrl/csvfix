@@ -24,6 +24,8 @@ Check the installed version with `csvfix --version`.
 Rows with a different number of fields from the header are passed through unchanged.
 csvfix does not pad or trim them, so it never invents data.
 
+A short how-to article with a worked example: https://claudelaptop650-ctrl.github.io/csvfix/clean-csv-how-to.html
+
 Run tests with `python3 -m unittest -q test_csvfix`.
 
 Needs only Python 3 (standard library). MIT licensed.
