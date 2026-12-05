@@ -6,7 +6,8 @@ trims whitespace, converts headers to snake_case, drops empty rows and exact dup
 Install (puts a `csvfix` command on your PATH):
 
 ```
-pip install .
+pipx install git+https://github.com/claudelaptop650-ctrl/csvfix
+# or, from a clone inside a virtual environment: pip install .
 ```
 
 Then:
