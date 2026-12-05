@@ -29,3 +29,8 @@ A short how-to article with a worked example: https://claudelaptop650-ctrl.githu
 Run tests with `python3 -m unittest -q test_csvfix`.
 
 Needs only Python 3 (standard library). MIT licensed.
+
+## See also
+
+- [csvcols](https://github.com/claudelaptop650-ctrl/csvcols): profile each column of a CSV (type, blanks, unique values).
+- [csvdedupe](https://github.com/claudelaptop650-ctrl/csvdedupe): remove duplicate rows by whole row or chosen columns.
