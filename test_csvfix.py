@@ -33,6 +33,29 @@ class CleanTextTests(unittest.TestCase):
     def test_empty_input(self):
         self.assertEqual(clean_text(""), "")
 
+    def test_bom_is_removed_from_header(self):
+        out = clean_text("\ufeffFirst Name,Email\nAnn,a@x.com\n")
+        self.assertEqual(out, "first_name,email\nAnn,a@x.com\n")
+
+    def test_quoted_cell_with_newline(self):
+        out = clean_text('name,note\n"Ann","line1\nline2"\n')
+        self.assertEqual(out, 'name,note\nAnn,"line1\nline2"\n')
+
+    def test_ragged_rows_pass_through(self):
+        out = clean_text("a,b,c\n1,2\n3,4,5,6\n")
+        self.assertEqual(out, "a,b,c\n1,2\n3,4,5,6\n")
+
+    def test_only_blank_lines_gives_empty_output(self):
+        self.assertEqual(clean_text("\n\n"), "")
+
+    def test_leading_blank_lines_do_not_become_header(self):
+        out = clean_text("\n\nFirst Name,Age\nAnn,3\n")
+        self.assertEqual(out, "first_name,age\nAnn,3\n")
+
+    def test_leading_blank_lines_kept_when_keep_empty(self):
+        out = clean_text("\na,b\n1,2\n", drop_empty=False)
+        self.assertEqual(out, "\na,b\n1,2\n")
+
 
 if __name__ == "__main__":
     unittest.main()

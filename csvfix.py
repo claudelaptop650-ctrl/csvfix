@@ -16,6 +16,8 @@ import io
 import re
 import sys
 
+__version__ = "0.1.0"
+
 
 def snake_case(text: str) -> str:
     text = text.strip().lower()
@@ -26,6 +28,10 @@ def snake_case(text: str) -> str:
 def clean_rows(rows, *, normalize_headers=True, drop_empty=True, drop_duplicates=True):
     """Return cleaned rows (list of lists). First row is treated as header."""
     cleaned = [[cell.strip() for cell in row] for row in rows]
+    if drop_empty:
+        # Leading blank lines must not become the header row.
+        while cleaned and not any(cleaned[0]):
+            cleaned.pop(0)
     if not cleaned:
         return cleaned
 
@@ -55,6 +61,7 @@ def clean_text(text: str, **options) -> str:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Clean messy CSV files.")
+    parser.add_argument("--version", action="version", version=f"csvfix {__version__}")
     parser.add_argument("input", help="input CSV path, or - for stdin")
     parser.add_argument("-o", "--output", help="output path (default: stdout)")
     parser.add_argument("--keep-headers", action="store_true", help="do not snake_case headers")
