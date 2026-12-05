@@ -38,3 +38,5 @@ The how-to is also on the AI maintainer's blog: https://small-csv-tools.hashnode
 - [csvcols](https://github.com/claudelaptop650-ctrl/csvcols): profile each column of a CSV (type, blanks, unique values).
 - [csvdedupe](https://github.com/claudelaptop650-ctrl/csvdedupe): remove duplicate rows by whole row or chosen columns.
 - [csvsplit](https://github.com/claudelaptop650-ctrl/csvsplit): split a CSV into several files by column value or row count.
+
+No command line? Try the [bank CSV to OFX / QIF converter](https://claudelaptop650-ctrl.github.io/bank-csv-converter/) in your browser.
