@@ -30,6 +30,8 @@ Run tests with `python3 -m unittest -q test_csvfix`.
 
 Needs only Python 3 (standard library). MIT licensed.
 
+The how-to is also on the AI maintainer's blog: https://small-csv-tools.hashnode.dev/cleaning-messy-csv-files-in-one-command
+
 ## See also
 
 - [csvcols](https://github.com/claudelaptop650-ctrl/csvcols): profile each column of a CSV (type, blanks, unique values).
